@@ -3,6 +3,8 @@ from langchain.chains import RetrievalQA
 from pipelines.chroma_db_pipeline import ChromaDBPipeline
 from pipelines.embedding_pipeline import EmbeddingPipeline
 import os
+import logging
+logging.basicConfig(level=logging.INFO)
 
 class PayrollQueryAssistant:
     """Handles prompt/query processing using LangChain and LLMs."""
@@ -12,23 +14,26 @@ class PayrollQueryAssistant:
         self.chroma = ChromaDBPipeline()
 
     def answer_query(self, query: str, n_results: int = 3) -> str:
+        logging.info(f"Received query: {query}")
         query_embedding = self.embedder.embed_chunks([query])[0]
+        logging.info(f"Query embedding: {query_embedding}")
         results = self.chroma.query(query_embedding, n_results=n_results)
-        print("ChromaDB results:", results)
+        logging.info(f"ChromaDB results: {results}")
         context = ""
         if results and 'documents' in results and results['documents'] and any(results['documents'][0]):
             context = "\n".join(results['documents'][0])
+            logging.info(f"Retrieved context from vector DB: {context}")
         else:
-            # No relevant context found, return 'I don't know'
-            print("No relevant context found in vector DB.")
+            logging.warning("No relevant context found in vector DB.")
             return "I don't know."
-        print("Retrieved context:", context)
         prompt = (
             "Answer the question using ONLY the context below. "
             "If the answer is not present in the context, reply with 'I don't know.'\n"
             f"Context:\n{context}\n\nQuestion: {query}\nAnswer:"
         )
+        logging.info(f"Prompt sent to LLM: {prompt}")
         response = self.llm(prompt)
+        logging.info(f"LLM response: {response}")
         # If the model still hallucinates, post-process to enforce rule
         if "I don't know" in response.strip():
             return "I don't know."
