@@ -16,12 +16,12 @@ class DocumentLoader:
                     docs.append(f.read())
         return docs
 
-    def split_documents(self, docs: List[str], chunk_size: int = 500) -> List[str]:
-        """Splits documents into chunks for embedding."""
+    def split_documents(self, docs: List[str]) -> List[str]:
+        """Splits documents into lines for granular embedding."""
         chunks = []
         for doc in docs:
-            for i in range(0, len(doc), chunk_size):
-                chunks.append(doc[i:i+chunk_size])
+            lines = [line.strip() for line in doc.splitlines() if line.strip()]
+            chunks.extend(lines)
         return chunks
 
 if __name__ == "__main__":
