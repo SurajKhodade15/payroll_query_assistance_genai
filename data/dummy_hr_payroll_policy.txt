@@ -1,0 +1,38 @@
+# Payroll Policy
+
+## Leave Policy
+- Annual Leave: 20 days per year
+- Sick Leave: 10 days per year
+- Maternity Leave: 90 days
+
+## Salary Structure
+- Basic Pay
+- House Rent Allowance
+- Medical Allowance
+- Provident Fund
+
+## Payroll Compliance
+- All payroll is processed on the last working day of each month.
+- Statutory deductions include PF, ESI, and Professional Tax.
+
+## Frequently Asked Questions
+1. How do I apply for leave?
+2. When is salary credited?
+3. What deductions are made from my salary?
+4. How to update bank details?
+
+# HR Policy
+
+## Employee Benefits
+- Health Insurance
+- Gratuity
+- Employee Wellness Programs
+
+## Code of Conduct
+- Equal Opportunity
+- Anti-Harassment
+- Confidentiality
+
+## Contact HR
+- Email: hr@company.com
+- Phone: 123-456-7890
