@@ -1,4 +1,5 @@
-from langchain.llms import OpenAI
+
+from langchain_openai import OpenAI
 from langchain.chains import RetrievalQA
 from pipelines.chroma_db_pipeline import ChromaDBPipeline
 from pipelines.embedding_pipeline import EmbeddingPipeline
@@ -14,12 +15,14 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+
 class PayrollQueryAssistant:
     """Handles prompt/query processing using LangChain and LLMs."""
-    def __init__(self, openai_api_key: str):
+    def __init__(self, openai_api_key: str, hf_token: str):
         self.llm = OpenAI(openai_api_key=openai_api_key)
-        self.embedder = EmbeddingPipeline(openai_api_key)
+        self.embedder = EmbeddingPipeline(hf_token)
         self.chroma = ChromaDBPipeline()
+
 
     def answer_query(self, query: str, n_results: int = 3) -> str:
         logging.info(f"Received query: {query}")
@@ -33,6 +36,7 @@ class PayrollQueryAssistant:
             logging.info(f"Retrieved context from vector DB: {context}")
         else:
             logging.warning("No relevant context found in vector DB.")
+            logging.warning(f"Query: {query} | Embedding: {query_embedding} | Results: {results}")
             return "I don't know."
         prompt = (
             "Answer the question using ONLY the context below. "
@@ -47,9 +51,11 @@ class PayrollQueryAssistant:
             return "I don't know."
         return response
 
+
 if __name__ == "__main__":
     openai_api_key = os.getenv('OPENAI_API_KEY')
-    assistant = PayrollQueryAssistant(openai_api_key)
+    hf_token = os.getenv('HUGGINGFACEHUB_API_TOKEN')
+    assistant = PayrollQueryAssistant(openai_api_key, hf_token)
     query = "What is the leave policy?"
     answer = assistant.answer_query(query)
     print(f"Q: {query}\nA: {answer}")

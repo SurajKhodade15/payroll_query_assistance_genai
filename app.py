@@ -31,9 +31,11 @@ class QueryRequest(BaseModel):
     query: str
 
 
+
 openai_api_key = os.getenv('OPENAI_API_KEY')
 langsmith_api_key = os.getenv('LANGCHAIN_API_KEY')
-assistant = ObservablePayrollQueryAssistant(openai_api_key, langsmith_api_key)
+hf_token = os.getenv('HUGGINGFACEHUB_API_TOKEN')
+assistant = ObservablePayrollQueryAssistant(openai_api_key, langsmith_api_key, hf_token)
 
 
 @app.post("/ask")

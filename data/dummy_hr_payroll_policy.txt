@@ -1,38 +1,55 @@
 # Payroll Policy
 
 ## Leave Policy
-- Annual Leave: 20 days per year
-- Sick Leave: 10 days per year
-- Maternity Leave: 90 days
+- Annual Leave: 20 days per year (eligible after 6 months of service)
+- Sick Leave: 10 days per year (requires medical certificate for absences over 2 days)
+- Maternity Leave: 90 days (applicable to female employees as per statutory norms)
+- Paternity Leave: 7 days (applicable to male employees on birth of child)
+- Casual Leave: 5 days per year
 
 ## Salary Structure
-- Basic Pay
-- House Rent Allowance
-- Medical Allowance
-- Provident Fund
+- Basic Pay: 40% of total salary
+- House Rent Allowance: 20% of total salary
+- Medical Allowance: Fixed at ₹1,250 per month
+- Provident Fund: 12% of Basic Pay (employee contribution)
+- Special Allowance: Variable, based on role and performance
 
 ## Payroll Compliance
 - All payroll is processed on the last working day of each month.
 - Statutory deductions include PF, ESI, and Professional Tax.
+- Salary slips are provided via email and HR portal.
+- Tax declarations must be submitted by March 15th each year.
 
 ## Frequently Asked Questions
 1. How do I apply for leave?
+   - Submit leave request via HR portal or email to HR.
 2. When is salary credited?
+   - Salary is credited on the last working day of each month.
 3. What deductions are made from my salary?
+   - PF, ESI, Professional Tax, and TDS as applicable.
 4. How to update bank details?
+   - Submit a request via HR portal with supporting documents.
+5. How to access salary slips?
+   - Login to HR portal and navigate to 'Payroll' section.
+6. Who to contact for payroll discrepancies?
+   - Email payroll@company.com or call HR.
 
 # HR Policy
 
 ## Employee Benefits
-- Health Insurance
-- Gratuity
-- Employee Wellness Programs
+- Health Insurance: Coverage for employee and dependents up to ₹5 lakhs.
+- Gratuity: Eligible after 5 years of continuous service.
+- Employee Wellness Programs: Includes annual health checkups, counseling, and fitness reimbursements.
+- Flexible Work Hours: Subject to manager approval.
+- Remote Work: Available for eligible roles.
 
 ## Code of Conduct
-- Equal Opportunity
-- Anti-Harassment
-- Confidentiality
+- Equal Opportunity: No discrimination based on gender, race, or religion.
+- Anti-Harassment: Zero tolerance policy; report incidents to HR.
+- Confidentiality: Employees must not disclose company information to outsiders.
+- Dress Code: Business casual on weekdays, casual on Fridays.
 
 ## Contact HR
 - Email: hr@company.com
 - Phone: 123-456-7890
+- Escalation: hrmanager@company.com (for unresolved issues)

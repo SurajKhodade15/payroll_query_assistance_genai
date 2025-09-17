@@ -32,13 +32,18 @@ class DocumentLoader:
         return docs
 
     def split_documents(self, docs: List[str]) -> List[str]:
-        """Splits documents into lines for granular embedding."""
+        """Splits documents into sections/paragraphs for better context retrieval."""
         chunks = []
         try:
             for doc in docs:
-                lines = [line.strip() for line in doc.splitlines() if line.strip()]
-                chunks.extend(lines)
-            logger.info(f"Split documents into {len(chunks)} chunks.")
+                # Split by double newlines (paragraphs/sections)
+                paragraphs = [p.strip() for p in doc.split('\n\n') if p.strip()]
+                for para in paragraphs:
+                    # Optionally, merge short lines within a section
+                    if len(para.split()) < 15:
+                        continue  # skip very short paragraphs
+                    chunks.append(para)
+            logger.info(f"Split documents into {len(chunks)} section-based chunks.")
         except Exception as e:
             logger.error(f"Error splitting documents: {e}")
         return chunks

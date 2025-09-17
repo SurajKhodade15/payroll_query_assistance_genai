@@ -34,15 +34,16 @@ class ChromaDBPipeline:
         )
         return results
 
+
 if __name__ == "__main__":
     from pipelines.data_ingestion import DocumentLoader
     from pipelines.embedding_pipeline import EmbeddingPipeline
     import os
-    openai_api_key = os.getenv('OPENAI_API_KEY')
+    hf_token = os.getenv('HUGGINGFACEHUB_API_TOKEN')
     loader = DocumentLoader()
     docs = loader.load_documents()
     chunks = loader.split_documents(docs)
-    embedder = EmbeddingPipeline(openai_api_key)
+    embedder = EmbeddingPipeline(hf_token)
     embeddings = embedder.embed_chunks(chunks)
     chroma = ChromaDBPipeline()
     chroma.add_embeddings(chunks, embeddings)
