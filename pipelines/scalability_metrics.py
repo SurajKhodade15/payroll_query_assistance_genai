@@ -21,6 +21,24 @@ class ScalablePayrollQueryAssistant(ObservablePayrollQueryAssistant):
             "accuracy": accuracy
         }
 
+# Logging setup for scalability metrics
+LOG_DIR = os.path.join(os.path.dirname(__file__), '../logs')
+os.makedirs(LOG_DIR, exist_ok=True)
+logging.basicConfig(
+    filename=os.path.join(LOG_DIR, 'scalability_metrics.log'),
+    level=logging.INFO,
+    format='%(asctime)s %(levelname)s %(message)s'
+)
+logger = logging.getLogger(__name__)
+
+# Dummy metrics for demonstration
+def log_query_metrics(query: str, duration_ms: float, accuracy: float):
+    logger.info(f"Query: {query}, Duration: {duration_ms} ms, Accuracy: {accuracy}")
+
+def get_metrics():
+    # In real scenario, fetch actual metrics
+    return {"query_duration_ms": 120, "accuracy": 0.95}
+
 if __name__ == "__main__":
     openai_api_key = os.getenv('OPENAI_API_KEY')
     langsmith_api_key = os.getenv('LANGSMITH_API_KEY')

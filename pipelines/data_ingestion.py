@@ -1,7 +1,18 @@
+
 import os
 from typing import List
+import logging
+LOG_DIR = os.path.join(os.path.dirname(__file__), '../logs')
+os.makedirs(LOG_DIR, exist_ok=True)
+logging.basicConfig(
+    filename=os.path.join(LOG_DIR, 'data_ingestion.log'),
+    level=logging.INFO,
+    format='%(asctime)s %(levelname)s %(message)s'
+)
+logger = logging.getLogger(__name__)
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), '../data')
+
 
 class DocumentLoader:
     """Loads and preprocesses HR/payroll documents for embedding."""
@@ -10,22 +21,32 @@ class DocumentLoader:
 
     def load_documents(self) -> List[str]:
         docs = []
-        for filename in os.listdir(self.data_dir):
-            if filename.endswith('.txt'):
-                with open(os.path.join(self.data_dir, filename), 'r', encoding='utf-8') as f:
-                    docs.append(f.read())
+        try:
+            for filename in os.listdir(self.data_dir):
+                if filename.endswith('.txt'):
+                    with open(os.path.join(self.data_dir, filename), 'r', encoding='utf-8') as f:
+                        docs.append(f.read())
+            logger.info(f"Loaded {len(docs)} documents from {self.data_dir}")
+        except Exception as e:
+            logger.error(f"Error loading documents: {e}")
         return docs
 
     def split_documents(self, docs: List[str]) -> List[str]:
         """Splits documents into lines for granular embedding."""
         chunks = []
-        for doc in docs:
-            lines = [line.strip() for line in doc.splitlines() if line.strip()]
-            chunks.extend(lines)
+        try:
+            for doc in docs:
+                lines = [line.strip() for line in doc.splitlines() if line.strip()]
+                chunks.extend(lines)
+            logger.info(f"Split documents into {len(chunks)} chunks.")
+        except Exception as e:
+            logger.error(f"Error splitting documents: {e}")
         return chunks
+
 
 if __name__ == "__main__":
     loader = DocumentLoader()
     docs = loader.load_documents()
     chunks = loader.split_documents(docs)
+    logger.info(f"Loaded {len(docs)} documents, split into {len(chunks)} chunks.")
     print(f"Loaded {len(docs)} documents, split into {len(chunks)} chunks.")

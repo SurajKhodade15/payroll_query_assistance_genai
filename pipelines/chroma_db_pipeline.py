@@ -1,6 +1,17 @@
+
 from chromadb import Client
 from chromadb.config import Settings
 from typing import List
+import os
+import logging
+LOG_DIR = os.path.join(os.path.dirname(__file__), '../logs')
+os.makedirs(LOG_DIR, exist_ok=True)
+logging.basicConfig(
+    filename=os.path.join(LOG_DIR, 'chroma_db_pipeline.log'),
+    level=logging.INFO,
+    format='%(asctime)s %(levelname)s %(message)s'
+)
+logger = logging.getLogger(__name__)
 
 class ChromaDBPipeline:
     """Handles storage and retrieval of embeddings using Chroma DB."""

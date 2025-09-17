@@ -1,9 +1,19 @@
+
 import os
 from typing import List
 from dotenv import load_dotenv
 load_dotenv()
 from langchain_community.embeddings import OpenAIEmbeddings
 from langchain.text_splitter import CharacterTextSplitter
+LOG_DIR = os.path.join(os.path.dirname(__file__), '../logs')
+os.makedirs(LOG_DIR, exist_ok=True)
+import logging
+logging.basicConfig(
+    filename=os.path.join(LOG_DIR, 'embedding_pipeline.log'),
+    level=logging.INFO,
+    format='%(asctime)s %(levelname)s %(message)s'
+)
+logger = logging.getLogger(__name__)
 
 # For Hugging Face, you can use SentenceTransformer
 # from sentence_transformers import SentenceTransformer

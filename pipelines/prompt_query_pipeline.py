@@ -5,6 +5,14 @@ from pipelines.embedding_pipeline import EmbeddingPipeline
 import os
 import logging
 logging.basicConfig(level=logging.INFO)
+LOG_DIR = os.path.join(os.path.dirname(__file__), '../logs')
+os.makedirs(LOG_DIR, exist_ok=True)
+logging.basicConfig(
+    filename=os.path.join(LOG_DIR, 'prompt_query_pipeline.log'),
+    level=logging.INFO,
+    format='%(asctime)s %(levelname)s %(message)s'
+)
+logger = logging.getLogger(__name__)
 
 class PayrollQueryAssistant:
     """Handles prompt/query processing using LangChain and LLMs."""
